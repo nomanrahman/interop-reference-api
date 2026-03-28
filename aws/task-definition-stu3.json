@@ -1,0 +1,52 @@
+{
+  "family": "api-v8-stu3-test",
+  "containerDefinitions": [
+    {
+      "name": "api-v8-stu3-test",
+      "image": "hspconsortium/api:{{PROJECT_VERSION}}",
+      "cpu": 0,
+      "portMappings": [
+        {
+          "containerPort": 8079,
+          "hostPort": 0,
+          "protocol": "tcp"
+        }
+      ],
+      "memory": 3072,
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/api-v8-stu3-test",
+          "awslogs-region": "us-west-2",
+          "awslogs-stream-prefix": "ecs"
+        }
+      },
+      "mountPoints": [
+        {
+          "readOnly": false,
+          "containerPath": "/var/indexes",
+          "sourceVolume": "indexes"
+        }
+      ],
+      "essential": true,
+      "environment": [
+        {
+          "name": "JASYPT_ENCRYPTOR_PASSWORD",
+          "value": ""
+        },
+        {
+          "name": "SPRING_PROFILES_ACTIVE",
+          "value": "test,multitenant,stu3"
+        }
+      ]
+    }
+  ],
+  "volumes": [
+    {
+      "name": "indexes",
+      "host": {
+        "sourcePath": "/var/ecs/indexes"
+      }
+    }
+  ]
+}
